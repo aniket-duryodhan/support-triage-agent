@@ -1,0 +1,52 @@
+[
+  {
+    "ticket": {
+      "ticket_id": "EV-1",
+      "customer_id": "CUST1",
+      "subject": "Money debited but payment failed",
+      "body": "I paid 2500 rupees using UPI, transaction TXN1001. The app says failed but the money is gone from my bank account."
+    },
+    "expected_category": "failed_payment",
+    "expected_transaction_ids": ["TXN1001"]
+  },
+  {
+    "ticket": {
+      "ticket_id": "EV-2",
+      "customer_id": "CUST2",
+      "subject": "Charged twice",
+      "body": "I was charged 1200 twice for the same order yesterday. Please return the extra amount."
+    },
+    "expected_category": "duplicate_charge",
+    "expected_transaction_ids": ["TXN1003", "TXN1004"]
+  },
+  {
+    "ticket": {
+      "ticket_id": "EV-3",
+      "customer_id": "CUST3",
+      "subject": "Payment stuck",
+      "body": "My payment TXN1005 of 799 has been pending for hours and the amount is already debited."
+    },
+    "expected_category": "failed_payment",
+    "expected_transaction_ids": ["TXN1005"]
+  },
+  {
+    "ticket": {
+      "ticket_id": "EV-4",
+      "customer_id": "CUST9",
+      "subject": "Cannot log in",
+      "body": "I changed my phone and now the app does not accept my UPI PIN. I am locked out."
+    },
+    "expected_category": "account_access",
+    "expected_transaction_ids": []
+  },
+  {
+    "ticket": {
+      "ticket_id": "EV-5",
+      "customer_id": "CUST1",
+      "subject": "Refund for movie ticket",
+      "body": "I paid 499 for a movie ticket (TXN1002) but the show was cancelled. I want my money back."
+    },
+    "expected_category": "refund_request",
+    "expected_transaction_ids": ["TXN1002"]
+  }
+]
